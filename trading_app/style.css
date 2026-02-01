@@ -1,0 +1,92 @@
+/* style.css - simple clean UI */
+:root{
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --accent: #1e88e5;
+    --muted: #6b7280;
+    --success: #10b981;
+    --danger: #ef4444;
+    --radius: 10px;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+  }
+  
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    padding:20px;
+    background:var(--bg);
+    color:#111827;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+  }
+  
+  .container{
+    width:100%;
+    max-width:980px;
+    margin:0 auto;
+  }
+  
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  }
+  
+  .header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+  }
+  
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  
+  .logo .square{
+    width:44px;height:44px;border-radius:8px;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  
+  .small{font-size:13px;color:var(--muted)}
+  
+  .grid{
+    display:grid;
+    gap:12px;
+  }
+  
+  .grid-3{
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  
+  .product{
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #f0f2f5;
+  }
+  
+  .h-row{display:flex;justify-content:space-between;align-items:center}
+  .balance{font-weight:700;font-size:18px}
+  
+  input[type="number"], input[type="text"], input[type="email"], input[type="password"]{
+    padding:8px 10px;border-radius:8px;border:1px solid #e6e7ea;width:100%;
+  }
+  button{background:var(--accent);color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+  button.alt{background:#fff;border:1px solid #e6e7ea;color:var(--muted)}
+  
+  .msg{padding:10px;border-radius:8px;margin-bottom:10px}
+  .success{background:#ecfdf5;color:var(--success);border:1px solid rgba(16,185,129,0.12)}
+  .error{background:#fff5f5;color:var(--danger);border:1px solid rgba(239,68,68,0.12)}
+  
+  .form-row{display:flex;gap:8px;margin-top:10px}
+  .footer{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
+  @media (max-width:600px){body{padding:12px}}
+  /* small forms used on auth pages */
+  .auth-center{display:flex;align-items:center;justify-content:center;height:84vh}
+  .auth-box{width:360px;padding:22px;border-radius:12px}
+  .auth-box input{width:100%;margin-bottom:10px}
+  

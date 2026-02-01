@@ -1,0 +1,19 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['role'])) {
+    header("Location: login.php");
+    exit();
+}
+
+if ($_SESSION['role'] == 'admin') {
+    header("Location: admin.php");
+    exit();
+} elseif ($_SESSION['role'] == 'teacher') {
+    header("Location: teacher.php");
+    exit();
+} elseif ($_SESSION['role'] == 'student') {
+    header("Location: student.php");
+    exit();
+}
+?>

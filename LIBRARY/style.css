@@ -1,0 +1,68 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;           /* prevents 100% width + padding overflow */
+  }
+  .head{
+    display: flex;
+    justify-content: center;
+    color: skyblue;
+  }
+  
+  .register{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;                /* better than margin-top: 200px */
+    padding: 16px;                    /* some breathing room on small screens */
+  }
+  
+  .register input{
+    padding: 12px 16px;
+    margin: 6px 0;
+    width: 100%;
+    border: none;                     /* reset default border */
+    border-bottom: 2px solid skyblue; /* you missed 'solid' */
+    outline: none;
+  }
+  
+  .register button{
+    padding: 12px 16px;
+    margin: 10px 0 0;
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    background: green;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .admin_add_book{
+    display:flex;
+    justify-content: center;
+    margin-top: 200px;
+
+  }
+  .admin_add_book input{
+    padding: 12px 16px;
+    margin: 6px 0;
+    width: 100%;
+    border: none;                     /* reset default border */
+    border-bottom: 2px solid skyblue; /* you missed 'solid' */
+    outline: none;
+  }
+  .admin_add_book button{
+    padding: 12px 16px;
+    margin: 10px 0 0;
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    background: green;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .file{
+    border: none !important;
+    width: 100%;
+  }

@@ -1,0 +1,42 @@
+<?php
+include("../db.php");  // ku xir database-ka
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $title    = $_POST['title'] ?? '';
+    $author   = $_POST['author'] ?? '';
+    $isbn     = $_POST['isbn'] ?? '';
+    $quantity = (int)($_POST['quantity'] ?? 0);
+
+    // 1️⃣ Upload image
+    $image_path = "";
+    if (!empty($_FILES['image']['name'])) {
+        $img_tmp  = $_FILES['image']['tmp_name'];
+        $img_name = time() . '_' . basename($_FILES['image']['name']); // prevent name collision
+        $upload_dir = __DIR__ . "/../images/";
+
+        // Hubi folder-ka images, haddii uusan jirin samee
+        if (!is_dir($upload_dir)) { 
+            mkdir($upload_dir, 0777, true); 
+        }
+
+        $dest = $upload_dir . $img_name;
+        if (move_uploaded_file($img_tmp, $dest)) {
+            $image_path = "images/" . $img_name; // kaydi path-relative ah database
+        } else {
+            echo "❌ Error uploading image!";
+        }
+    }
+
+    // 2️⃣ Insert into database
+    $stmt = $conn->prepare("INSERT INTO books (title, authors, isbn, image, quantity) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssssi", $title, $author, $isbn, $image_path, $quantity);
+
+    if ($stmt->execute()) {
+        echo "✅ Book added successfully!";
+    } else {
+        echo "❌ Error: " . $stmt->error;
+    }
+
+    $stmt->close();
+}
+?>
